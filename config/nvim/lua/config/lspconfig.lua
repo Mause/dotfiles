@@ -4,7 +4,7 @@ local ts_settings = {
   typescript = {
     inlayHints = {
       -- You can set this to 'all' or 'literals' to enable more hints
-      includeInlayParameterNameHints = "none", -- 'none' | 'literals' | 'all'
+      includeInlayParameterNameHints = "all", -- 'none' | 'literals' | 'all'
       includeInlayParameterNameHintsWhenArgumentMatchesName = false,
       includeInlayFunctionParameterTypeHints = false,
       includeInlayVariableTypeHints = false,
@@ -15,21 +15,8 @@ local ts_settings = {
     },
   },
 }
--- check if server exists before setting the path
-local filename = "/data/data/com.termux/files/usr/bin/typescript-language-server"
-if vim.uv.fs_stat(filename) then
-  vim.lsp.config("ts_ls", {
-    cmd = { "node", filename, "--stdio" },
-    settings = ts_settings,
-  })
-else
-  vim.lsp.config("ts_ls", {
-    settings = ts_settings,
-  })
-end
-
-vim.lsp.config("tsgo", {
-  settings = ts_settings,
+vim.lsp.config("tsc", {
+  settings = ts_settings
 })
 
 vim.lsp.config("jsonls", {
@@ -107,7 +94,7 @@ vim.lsp.config("gopls", {
 
 vim.lsp.enable({
   "ty",
-  "ts_ls",
+  "tsc",
   "ruff",
   "tombi",
   "harper_ls",
